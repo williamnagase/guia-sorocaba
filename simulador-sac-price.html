@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulador: parcela no SAC e no Price</title>
+<meta name="description" content="Compare a primeira parcela, a última e o total de juros de um financiamento imobiliário no SAC e no Price.">
+<style>body{margin:0;background:#f7f5f0;color:#23302b;font:18px/1.65 Georgia,serif}main{max-width:760px;margin:0 auto;padding:56px 22px}h1{font-size:2.1rem;line-height:1.2;margin:0 0 .6em}h2{font-size:1.25rem;margin:2em 0 .3em}a{color:#0b6b4f}table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid #d6d1c4}.t{overflow-x:auto}label{display:block;margin:12px 0}input{font:inherit;width:170px;padding:6px}footer{margin-top:3em;padding-top:1em;border-top:1px solid #d6d1c4;font-size:.9rem}</style>
+</head>
+<body>
+<main>
+<h1>Simulador: parcela no SAC e no Price</h1>
+<p>Preencha os quatro campos e compare os dois sistemas de financiamento mais usados no Brasil. O cálculo roda no seu navegador, e nada é enviado.</p><label>Valor do imóvel (R$)<br><input id="v" type="number" value="1200000" step="10000"></label><label>Entrada (%)<br><input id="e" type="number" value="30"></label><label>Prazo (anos)<br><input id="p" type="number" value="30"></label><label>Juros ao ano (%)<br><input id="j" type="number" value="11" step="0.1"></label><div class="t"><table><thead><tr><th></th><th>SAC</th><th>Price</th></tr></thead><tbody><tr><td>Primeira parcela</td><td id="a1"></td><td id="b1"></td></tr><tr><td>Última parcela</td><td id="a2"></td><td id="b2"></td></tr><tr><td>Total de juros</td><td id="a3"></td><td id="b3"></td></tr></tbody></table></div><h2>O que a conta não mostra</h2><p>Seguros obrigatórios, tarifas e correção pela TR ficam de fora. Peça ao banco o Custo Efetivo Total antes de decidir. O valor inicial do exemplo, R$ 1,2 milhão, é comum entre as <a href="https://www.mendesnagase.com.br/casa-de-alto-padrao-em-sorocaba/">casas de alto padrão em Sorocaba</a> que anunciamos.</p><script>
+const g=i=>document.getElementById(i),r=x=>x.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+function c(){const f=g('v').value*(1-g('e').value/100),n=g('p').value*12,i=Math.pow(1+g('j').value/100,1/12)-1;if(!(f>0&&n>0&&i>0))return;const a=f/n,q=f*i/(1-Math.pow(1+i,-n));g('a1').textContent=r(a+f*i);g('a2').textContent=r(a+a*i);g('a3').textContent=r(i*f*(n+1)/2);g('b1').textContent=g('b2').textContent=r(q);g('b3').textContent=r(q*n-f)}
+document.querySelectorAll('input').forEach(x=>x.addEventListener('input',c));c();
+</script>
+<footer>Página mantida pela Mendes &amp; Nagase Imóveis, imobiliária de Sorocaba. Simulação ilustrativa, não é proposta de crédito. <a href="./">Linha do tempo de Sorocaba</a></footer>
+</main>
+</body>
+</html>
